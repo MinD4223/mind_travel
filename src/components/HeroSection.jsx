@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { TIMELINE_ERAS } from "../data/travelData.js";
 import GlobeStage from "./GlobeStage.jsx";
 import TimelinePanel from "./TimelinePanel.jsx";
 import EventsPanel from "./EventsPanel.jsx";
@@ -19,10 +21,73 @@ export default function HeroSection({
   onOpenItinerary,
   onOpenAddEvent
 }) {
+  const heroRef = useRef(null);
+  const wheelAccumRef = useRef(0);
+  const lastWheelSwitchRef = useRef(0);
+
+  const stepEra = (step) => {
+    const currentIdx = TIMELINE_ERAS.findIndex((era) => era.id === activeEraId);
+    const safeIdx = currentIdx < 0 ? 0 : currentIdx;
+    const nextIdx = (safeIdx + step + TIMELINE_ERAS.length) % TIMELINE_ERAS.length;
+    if (nextIdx !== safeIdx) {
+      onSelectEra(TIMELINE_ERAS[nextIdx].id);
+      return true;
+    }
+    return false;
+  };
+
+  useEffect(() => {
+    const heroEl = heroRef.current;
+    if (!heroEl) return undefined;
+
+    const handleWheel = (e) => {
+      if (document.querySelector(".modal-backdrop, .mobile-settings-backdrop")) return;
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target || target.closest(".wf-events-list")) return;
+
+      const isDesktopLocked = window.innerWidth > 1120;
+      const onTimeline = Boolean(target.closest(".wf-timeline"));
+      if (!isDesktopLocked && !onTimeline) return;
+
+      const rawDy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+      if (Math.abs(rawDy) < 1) return;
+
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now - lastWheelSwitchRef.current < 280) {
+        wheelAccumRef.current = 0;
+        return;
+      }
+
+      if (
+        wheelAccumRef.current !== 0 &&
+        Math.sign(rawDy) !== Math.sign(wheelAccumRef.current)
+      ) {
+        wheelAccumRef.current = 0;
+      }
+
+      wheelAccumRef.current += rawDy;
+      if (Math.abs(wheelAccumRef.current) < 36) return;
+
+      const step = wheelAccumRef.current > 0 ? 1 : -1;
+      wheelAccumRef.current = 0;
+
+      if (stepEra(step)) {
+        lastWheelSwitchRef.current = now;
+      }
+    };
+
+    heroEl.addEventListener("wheel", handleWheel, { passive: false });
+    return () => {
+      heroEl.removeEventListener("wheel", handleWheel);
+    };
+  }, [activeEraId, onSelectEra]);
+
   return (
-    <section className="hero hero--globe-only" id="hero">
+    <section className="hero hero--globe-only" id="hero" ref={heroRef}>
       <div className="wf-workspace">
-        <TimelinePanel activeEraId={activeEraId} onSelectEra={onSelectEra} />
+        <TimelinePanel activeEraId={activeEraId} onSelectEra={onSelectEra} onStepEra={stepEra} />
 
         <div className="wf-center-col">
           {/* Mobile Locate Crosshair Button */}

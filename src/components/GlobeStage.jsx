@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import Globe from "globe.gl";
 import { GLOBE_HUBS } from "../data/travelData.js";
+import { VIETNAM_BORDER_PATHS, VIETNAM_LABELS } from "../data/vietnamBorder.js";
 
 export default function GlobeStage({
   events,
@@ -41,11 +42,29 @@ export default function GlobeStage({
       .bumpImageUrl("https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png")
       .atmosphereColor("#22d3ee")
       .atmosphereAltitude(0.18)
+      .pathsData(VIETNAM_BORDER_PATHS)
+      .pathPoints((d) => d.points)
+      .pathPointLat((p) => p[1])
+      .pathPointLng((p) => p[0])
+      .pathPointAlt(0.006)
+      .pathResolution(0.5)
+      .pathStroke((d) => d.stroke)
+      .pathColor((d) => d.color)
+      .pathTransitionDuration(0)
+      .labelsData(VIETNAM_LABELS)
+      .labelLat((d) => d.lat)
+      .labelLng((d) => d.lon)
+      .labelText((d) => d.text)
+      .labelSize((d) => d.size)
+      .labelDotRadius((d) => d.dotRadius)
+      .labelColor(() => "#fef08a")
+      .labelAltitude(0.007)
+      .labelResolution(2)
       .pointsData(GLOBE_HUBS)
       .pointLat("lat")
       .pointLng("lon")
       .pointColor((d) => (d.id === activeHubId ? "#ffffff" : "#67e8f9"))
-      .pointAltitude(0.004)
+      .pointAltitude(0.009)
       .pointRadius((d) => (d.id === activeHubId ? 0.45 : 0.3))
       .onPointHover((hub) => {
         if (disposed) return;

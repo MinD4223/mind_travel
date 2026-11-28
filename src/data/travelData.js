@@ -354,10 +354,16 @@ export const GLOBE_HUBS = [
 ];
 
 export const TIMELINE_ERAS = [
-  { id: "hien-dai", label: "Hiện đại", range: "1945 – nay" },
-  { id: "trung-co", label: "Trung cổ", range: "476 – 1453" },
+  { id: "tien-su", label: "Thời tiền sử", range: "Trước 3000 TCN" },
   { id: "co-dai", label: "Cổ đại", range: "3000 TCN – 476" },
-  { id: "tien-su", label: "Thời tiền sử", range: "Trước 3000 TCN" }
+  { id: "trung-co", label: "Trung cổ", range: "476 – 1453" },
+  { id: "phuc-hung", label: "Phục hưng", range: "1453 – 1650" },
+  { id: "khai-sang", label: "Khai sáng", range: "1650 – 1789" },
+  { id: "cong-nghiep", label: "Công nghiệp", range: "1789 – 1914" },
+  { id: "the-ky-20", label: "Đầu thế kỷ XX", range: "1914 – 1945" },
+  { id: "hien-dai", label: "Hiện đại", range: "1945 – 2000" },
+  { id: "ky-nguyen-so", label: "Kỷ nguyên số", range: "2000 – nay" },
+  { id: "tuong-lai", label: "Tương lai", range: "Từ 2030+" }
 ];
 
 export const TRAVEL_EVENTS = [
@@ -619,6 +625,270 @@ export const TRAVEL_EVENTS = [
     thumbColor: "#472c24",
     thumbCode: "AU",
     summary: "Địa danh văn hoá bản địa lâu đời nhất tại lục địa Úc."
+  },
+
+  // Phục hưng (1453 - 1650)
+  {
+    id: "ev-florence-duomo",
+    eraId: "phuc-hung",
+    title: "Thánh đường Florence",
+    location: "Florence, Ý",
+    date: "1461",
+    category: "Nghệ thuật",
+    lat: 43.773,
+    lon: 11.256,
+    destinationId: "france-paris",
+    thumbColor: "#3c2f2d",
+    thumbCode: "IT",
+    summary: "Cái nôi kiến trúc và hội hoạ Phục hưng châu Âu với mái vòm Brunelleschi."
+  },
+  {
+    id: "ev-hoi-an-port",
+    eraId: "phuc-hung",
+    title: "Thương cảng Hội An",
+    location: "Quảng Nam, Việt Nam",
+    date: "Thế kỷ XVI",
+    category: "Giao thương",
+    lat: 15.88,
+    lon: 108.338,
+    destinationId: "vietnam-phuquoc",
+    thumbColor: "#3d3423",
+    thumbCode: "VN",
+    summary: "Đô thị thương cảng sầm uất giao thoa văn hoá Việt – Nhật – Hoa."
+  },
+  {
+    id: "ev-kyoto-castle",
+    eraId: "phuc-hung",
+    title: "Lâu đài Nijo Kyoto",
+    location: "Kyoto, Nhật Bản",
+    date: "1603",
+    category: "Kiến trúc",
+    lat: 35.014,
+    lon: 135.748,
+    destinationId: "japan-tokyo",
+    thumbColor: "#2d3544",
+    thumbCode: "JP",
+    summary: "Quần thể cung thành thời Edo nổi tiếng với sàn gỗ chim sơn ca."
+  },
+
+  // Khai sáng (1650 - 1789)
+  {
+    id: "ev-versailles",
+    eraId: "khai-sang",
+    title: "Cung điện Versailles",
+    location: "Versailles, Pháp",
+    date: "1682",
+    category: "Hoàng gia",
+    lat: 48.804,
+    lon: 2.12,
+    destinationId: "france-paris",
+    thumbColor: "#3b3526",
+    thumbCode: "FR",
+    summary: "Biểu tượng kiến trúc Baroque và Phòng Gương lộng lẫy của châu Âu."
+  },
+  {
+    id: "ev-gyeongbokgung",
+    eraId: "khai-sang",
+    title: "Cố cung Gyeongbokgung",
+    location: "Seoul, Hàn Quốc",
+    date: "Thế kỷ XVIII",
+    category: "Di sản",
+    lat: 37.579,
+    lon: 126.977,
+    destinationId: "korea-seoul",
+    thumbColor: "#283645",
+    thumbCode: "KR",
+    summary: "Trung tâm triều chính Joseon mang đậm triết lý thiên nhiên Đông Á."
+  },
+  {
+    id: "ev-geneva-watch",
+    eraId: "khai-sang",
+    title: "Thung lũng Đồng hồ Geneva",
+    location: "Geneva, Thuỵ Sĩ",
+    date: "1755",
+    category: "Chế tác",
+    lat: 46.204,
+    lon: 6.143,
+    destinationId: "switzerland-alps",
+    thumbColor: "#1f3742",
+    thumbCode: "CH",
+    summary: "Khởi nguồn nghệ thuật chế tác đồng hồ cơ khí tinh xảo bên hồ Geneva."
+  },
+
+  // Công nghiệp (1789 - 1914)
+  {
+    id: "ev-eiffel-expo",
+    eraId: "cong-nghiep",
+    title: "Khánh thành Tháp Eiffel",
+    location: "Paris, Pháp",
+    date: "1889",
+    category: "Kỹ thuật",
+    lat: 48.858,
+    lon: 2.294,
+    destinationId: "france-paris",
+    thumbColor: "#273347",
+    thumbCode: "FR",
+    summary: "Kỳ quan kết cấu thép tại Triển lãm Thế giới mở ra kỷ nguyên công nghiệp."
+  },
+  {
+    id: "ev-jungfrau-rail",
+    eraId: "cong-nghiep",
+    title: "Đường sắt Đỉnh Jungfrau",
+    location: "Alps, Thuỵ Sĩ",
+    date: "1912",
+    category: "Hành trình",
+    lat: 46.547,
+    lon: 7.985,
+    destinationId: "switzerland-alps",
+    thumbColor: "#1e3a4c",
+    thumbCode: "CH",
+    summary: "Tuyến đường sắt xuyên núi tuyết cao nhất châu Âu chạm nóc Alps."
+  },
+  {
+    id: "ev-grand-central",
+    eraId: "cong-nghiep",
+    title: "Nhà ga Grand Central",
+    location: "New York, Mỹ",
+    date: "1913",
+    category: "Đô thị",
+    lat: 40.752,
+    lon: -73.977,
+    destinationId: "usa-newyork",
+    thumbColor: "#2f3342",
+    thumbCode: "US",
+    summary: "Đầu mối đường sắt biểu tượng cho thời kỳ bùng nổ hạ tầng Manhattan."
+  },
+
+  // Đầu thế kỷ XX (1914 - 1945)
+  {
+    id: "ev-empire-state",
+    eraId: "the-ky-20",
+    title: "Toà nhà Empire State",
+    location: "New York, Mỹ",
+    date: "1931",
+    category: "Kiến trúc",
+    lat: 40.748,
+    lon: -73.985,
+    destinationId: "usa-newyork",
+    thumbColor: "#28354a",
+    thumbCode: "US",
+    summary: "Tòa chọc trời Art Deco giữ kỷ lục cao nhất thế giới suốt 40 năm."
+  },
+  {
+    id: "ev-sydney-harbour",
+    eraId: "the-ky-20",
+    title: "Cầu cảng Sydney",
+    location: "Sydney, Úc",
+    date: "1932",
+    category: "Kỳ quan",
+    lat: -33.852,
+    lon: 151.21,
+    destinationId: "australia-sydney",
+    thumbColor: "#1d3845",
+    thumbCode: "AU",
+    summary: "Cây cầu vòm thép vĩ đại kết nối hai bờ vịnh Sydney."
+  },
+  {
+    id: "ev-dalat-station",
+    eraId: "the-ky-20",
+    title: "Ga xe lửa Đà Lạt",
+    location: "Lâm Đồng, Việt Nam",
+    date: "1938",
+    category: "Di sản",
+    lat: 11.942,
+    lon: 108.454,
+    destinationId: "vietnam-hanoi",
+    thumbColor: "#33392e",
+    thumbCode: "VN",
+    summary: "Nhà ga cổ mang phong cách Art Deco với tuyến đường sắt răng cưa độc đáo."
+  },
+
+  // Kỷ nguyên số (2000 - nay)
+  {
+    id: "ev-gardens-bay",
+    eraId: "ky-nguyen-so",
+    title: "Siêu cây Gardens by the Bay",
+    location: "Singapore",
+    date: "2012 – nay",
+    category: "Sinh thái số",
+    lat: 1.281,
+    lon: 103.863,
+    destinationId: "singapore",
+    thumbColor: "#143d3c",
+    thumbCode: "SG",
+    summary: "Khu vườn tương lai kết hợp năng lượng mặt trời và trình diễn ánh sáng."
+  },
+  {
+    id: "ev-teamlab-tokyo",
+    eraId: "ky-nguyen-so",
+    title: "Bảo tàng Số teamLab",
+    location: "Tokyo, Nhật Bản",
+    date: "2018 – nay",
+    category: "Nghệ thuật số",
+    lat: 35.649,
+    lon: 139.789,
+    destinationId: "japan-tokyo",
+    thumbColor: "#2d2547",
+    thumbCode: "JP",
+    summary: "Không gian nghệ thuật tương tác đa giác quan không ranh giới."
+  },
+  {
+    id: "ev-phuquoc-kiss",
+    eraId: "ky-nguyen-so",
+    title: "Cầu Hôn & Show Ánh sáng",
+    location: "Phú Quốc, Việt Nam",
+    date: "2024 – nay",
+    category: "Trải nghiệm",
+    lat: 10.029,
+    lon: 104.006,
+    destinationId: "vietnam-phuquoc",
+    thumbColor: "#1b364d",
+    thumbCode: "PQ",
+    summary: "Tổ hợp trình diễn đa phương tiện trên biển phía Nam đảo ngọc."
+  },
+
+  // Tương lai (Từ 2030+)
+  {
+    id: "ev-seoul-skyport",
+    eraId: "tuong-lai",
+    title: "Đô thị Bay thông minh Seoul",
+    location: "Seoul, Hàn Quốc",
+    date: "Dự kiến 2032",
+    category: "Tương lai",
+    lat: 37.566,
+    lon: 126.978,
+    destinationId: "korea-seoul",
+    thumbColor: "#1c2d4f",
+    thumbCode: "KR",
+    summary: "Mạng lưới giao thông hàng không đô thị tự hành kết nối sân bay Incheon."
+  },
+  {
+    id: "ev-singapore-floating",
+    eraId: "tuong-lai",
+    title: "Quần đảo Xanh nổi Marina",
+    location: "Singapore",
+    date: "Dự kiến 2035",
+    category: "Sinh thái",
+    lat: 1.27,
+    lon: 103.85,
+    destinationId: "singapore",
+    thumbColor: "#123b44",
+    thumbCode: "SG",
+    summary: "Mô hình đô thị nổi trung hoà carbon thích ứng mực nước biển dâng."
+  },
+  {
+    id: "ev-alps-hyperloop",
+    eraId: "tuong-lai",
+    title: "Tuyến Cao tốc Xuyên Alps",
+    location: "Zurich – Milan",
+    date: "Dự kiến 2040",
+    category: "Công nghệ",
+    lat: 46.818,
+    lon: 8.227,
+    destinationId: "switzerland-alps",
+    thumbColor: "#1a334d",
+    thumbCode: "CH",
+    summary: "Hành lang tàu đệm từ siêu tốc kết nối trung tâm châu Âu chỉ trong 25 phút."
   }
 ];
 

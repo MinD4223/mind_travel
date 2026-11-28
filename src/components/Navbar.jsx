@@ -26,23 +26,6 @@ export default function Navbar({
     <header className="navbar" id="navbar">
       <div className="container navbar__inner">
         <a href="#hero" className="brand" aria-label="MinD Travel Trang chủ">
-          <span className="brand__icon">
-            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="14" cy="14" r="11.5" stroke="currentColor" strokeWidth="1.6" />
-              <ellipse cx="14" cy="14" rx="5.5" ry="11.5" stroke="currentColor" strokeWidth="1.4" />
-              <path d="M2.8 14H25.2" stroke="currentColor" strokeWidth="1.4" />
-              <path
-                d="M5.2 8.5C8 9.8 11 10.4 14 10.4C17 10.4 20 9.8 22.8 8.5"
-                stroke="currentColor"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M5.2 19.5C8 18.2 11 17.6 14 17.6C17 17.6 20 18.2 22.8 19.5"
-                stroke="currentColor"
-                strokeWidth="1.2"
-              />
-            </svg>
-          </span>
           <span className="brand__wordmark">
             <span className="brand__mind">
               Min<span className="brand__d">D</span>
@@ -51,16 +34,6 @@ export default function Navbar({
             <span className="brand__travel">Travel</span>
           </span>
         </a>
-
-        {/* Desktop Nav Links */}
-        <nav className="nav-links" aria-label="Điều hướng chính">
-          <a href="#hero" className="nav-link is-active">
-            Khám phá
-          </a>
-          <button type="button" className="btn-ghost" onClick={onExplore}>
-            Sự kiện toàn cầu
-          </button>
-        </nav>
 
         {/* Desktop Actions */}
         <div className="nav-actions">
@@ -102,37 +75,6 @@ export default function Navbar({
             </svg>
           </button>
         </div>
-      </div>
-
-      {/* Mobile Segmented Pill Bar */}
-      <div className="mobile-pill-tabs" role="tablist" aria-label="Điều hướng nhanh">
-        <button
-          type="button"
-          className={`mobile-pill-tab${mobileTab === "explore" ? " is-active" : ""}`}
-          onClick={() => {
-            onSelectMobileTab?.("explore");
-          }}
-        >
-          <span className="mobile-pill-dot" aria-hidden="true" />
-          <span>Khám phá</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-pill-tab${mobileTab === "events" ? " is-active" : ""}`}
-          onClick={() => {
-            onSelectMobileTab?.("events");
-            onExplore();
-          }}
-        >
-          <span>Sự kiện toàn cầu</span>
-        </button>
-        <button
-          type="button"
-          className="mobile-pill-tab"
-          onClick={() => onOpenAuth("login")}
-        >
-          <span>Đăng nhập</span>
-        </button>
       </div>
 
       {/* Mobile Quick Search Bar */}
