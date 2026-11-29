@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { DESTINATIONS, TRAVEL_EVENTS } from "./data/travelData.js";
+import { DESTINATIONS, TRAVEL_EVENTS, pickVietnamEvent } from "./data/travelData.js";
 import CosmicBackdrop from "./components/CosmicBackdrop.jsx";
 import Navbar from "./components/Navbar.jsx";
 import HeroSection from "./components/HeroSection.jsx";
@@ -34,7 +34,11 @@ export default function App() {
   );
 
   const activeEvent = useMemo(
-    () => eraEvents.find((ev) => ev.id === activeEventId) || eraEvents[0] || allEvents[0],
+    () =>
+      eraEvents.find((ev) => ev.id === activeEventId) ||
+      pickVietnamEvent(eraEvents) ||
+      eraEvents[0] ||
+      allEvents[0],
     [eraEvents, activeEventId, allEvents]
   );
 
@@ -56,10 +60,11 @@ export default function App() {
   const handleSelectEra = useCallback(
     (eraId) => {
       setActiveEraId(eraId);
-      const firstEv = allEvents.find((ev) => ev.eraId === eraId);
-      if (firstEv) {
-        setActiveEventId(firstEv.id);
-        setFocusTarget({ ...firstEv, _ts: Date.now() });
+      const eraList = allEvents.filter((ev) => ev.eraId === eraId);
+      const priorityEv = pickVietnamEvent(eraList) || eraList[0];
+      if (priorityEv) {
+        setActiveEventId(priorityEv.id);
+        setFocusTarget({ ...priorityEv, _ts: Date.now() });
       }
     },
     [allEvents]
@@ -73,6 +78,19 @@ export default function App() {
       openDestinationById(ev.destinationId, ev);
     },
     [openDestinationById]
+  );
+
+  const handleFocusEvent = useCallback(
+    (ev) => {
+      if (ev.id === activeEventId) {
+        handleSelectEvent(ev);
+        return;
+      }
+      setActiveEraId(ev.eraId || "hien-dai");
+      setActiveEventId(ev.id);
+      setFocusTarget({ ...ev, _ts: Date.now() });
+    },
+    [activeEventId, handleSelectEvent]
   );
 
   const handleStepEvent = useCallback(
@@ -163,6 +181,7 @@ export default function App() {
           onToggleAutoRotate={setAutoRotate}
           onSelectHub={(destId) => openDestinationById(destId)}
           onSelectEvent={handleSelectEvent}
+          onFocusEvent={handleFocusEvent}
           onStepEvent={handleStepEvent}
           onCenterActiveEvent={() => {
             if (activeEvent) {

@@ -15,6 +15,21 @@ export default function TimelinePanel({ activeEraId, onSelectEra, onStepEra }) {
   const total = TIMELINE_ERAS.length;
   const activeIdx = TIMELINE_ERAS.findIndex((era) => era.id === activeEraId);
   const safeIdx = activeIdx < 0 ? 0 : activeIdx;
+  const visibleSlots = WHEEL_SLOTS.map((slot) => ({
+    ...slot,
+    eraIndex: safeIdx + slot.offset
+  })).filter(({ eraIndex }) => eraIndex >= 0 && eraIndex < total);
+
+  const firstTopPct = visibleSlots[0]?.topPct ?? 50;
+  const lastTopPct = visibleSlots[visibleSlots.length - 1]?.topPct ?? 50;
+  const railStyle = {
+    top: `${Math.max(5, firstTopPct - 5)}%`,
+    bottom: `${Math.max(5, 95 - lastTopPct)}%`
+  };
+  const railFillStyle = {
+    top: `${Math.max(firstTopPct - 4, 39)}%`,
+    bottom: `${Math.max(96 - lastTopPct, 39)}%`
+  };
 
   const handleTouchStart = (e) => {
     if (e.touches.length === 1) {
@@ -44,12 +59,10 @@ export default function TimelinePanel({ activeEraId, onSelectEra, onStepEra }) {
       </div>
 
       <div className="wf-timeline__track" role="radiogroup" aria-label="Mốc thời gian">
-        <div className="wf-timeline__rail" aria-hidden="true">
-          <div className="wf-timeline__rail-fill" />
-        </div>
+        <div className="wf-timeline__rail" style={railStyle} aria-hidden="true" />
+        <div className="wf-timeline__rail-fill" style={railFillStyle} aria-hidden="true" />
 
-        {WHEEL_SLOTS.map(({ offset, topPct }) => {
-          const eraIndex = (safeIdx + offset + total) % total;
+        {visibleSlots.map(({ offset, topPct, eraIndex }) => {
           const era = TIMELINE_ERAS[eraIndex];
           const isActive = offset === 0;
           return (

@@ -26,6 +26,9 @@ export default function Navbar({
     <header className="navbar" id="navbar">
       <div className="container navbar__inner">
         <a href="#hero" className="brand" aria-label="MinD Travel Trang chủ">
+          <span className="brand__logo-wrap" aria-hidden="true">
+            <img className="brand__logo" src="/logo.png" alt="" />
+          </span>
           <span className="brand__wordmark">
             <span className="brand__mind">
               Min<span className="brand__d">D</span>

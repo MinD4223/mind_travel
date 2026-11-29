@@ -354,16 +354,16 @@ export const GLOBE_HUBS = [
 ];
 
 export const TIMELINE_ERAS = [
-  { id: "tien-su", label: "Thời tiền sử", range: "Trước 3000 TCN" },
-  { id: "co-dai", label: "Cổ đại", range: "3000 TCN – 476" },
-  { id: "trung-co", label: "Trung cổ", range: "476 – 1453" },
-  { id: "phuc-hung", label: "Phục hưng", range: "1453 – 1650" },
-  { id: "khai-sang", label: "Khai sáng", range: "1650 – 1789" },
-  { id: "cong-nghiep", label: "Công nghiệp", range: "1789 – 1914" },
-  { id: "the-ky-20", label: "Đầu thế kỷ XX", range: "1914 – 1945" },
-  { id: "hien-dai", label: "Hiện đại", range: "1945 – 2000" },
+  { id: "tuong-lai", label: "Tương lai", range: "Từ 2030+" },
   { id: "ky-nguyen-so", label: "Kỷ nguyên số", range: "2000 – nay" },
-  { id: "tuong-lai", label: "Tương lai", range: "Từ 2030+" }
+  { id: "hien-dai", label: "Hiện đại", range: "1945 – 2000" },
+  { id: "the-ky-20", label: "Đầu thế kỷ XX", range: "1914 – 1945" },
+  { id: "cong-nghiep", label: "Công nghiệp", range: "1789 – 1914" },
+  { id: "khai-sang", label: "Khai sáng", range: "1650 – 1789" },
+  { id: "phuc-hung", label: "Phục hưng", range: "1453 – 1650" },
+  { id: "trung-co", label: "Trung cổ", range: "476 – 1453" },
+  { id: "co-dai", label: "Cổ đại", range: "3000 TCN – 476" },
+  { id: "tien-su", label: "Thời tiền sử", range: "Trước 3000 TCN" }
 ];
 
 export const TRAVEL_EVENTS = [
@@ -512,6 +512,20 @@ export const TRAVEL_EVENTS = [
   },
 
   // Cổ đại (3000 TCN - 476)
+  {
+    id: "ev-co-loa",
+    eraId: "co-dai",
+    title: "Thành Cổ Loa",
+    location: "Hà Nội, Việt Nam",
+    date: "Thế kỷ III TCN",
+    category: "Di sản",
+    lat: 21.113,
+    lon: 105.873,
+    destinationId: "vietnam-hanoi",
+    thumbColor: "#2d3b2f",
+    thumbCode: "VN",
+    summary: "Kinh đô nước Âu Lạc thời An Dương Vương với kiến trúc thành luỹ xoắn ốc độc đáo."
+  },
   {
     id: "ev-giza",
     eraId: "co-dai",
@@ -673,6 +687,20 @@ export const TRAVEL_EVENTS = [
 
   // Khai sáng (1650 - 1789)
   {
+    id: "ev-phu-xuan",
+    eraId: "khai-sang",
+    title: "Đô thị cổ Phú Xuân",
+    location: "Huế, Việt Nam",
+    date: "Thế kỷ XVII – XVIII",
+    category: "Di sản",
+    lat: 16.469,
+    lon: 107.578,
+    destinationId: "vietnam-phuquoc",
+    thumbColor: "#353124",
+    thumbCode: "VN",
+    summary: "Thủ phủ Đàng Trong bên dòng sông Hương trước khi trở thành Kinh đô Huế."
+  },
+  {
     id: "ev-versailles",
     eraId: "khai-sang",
     title: "Cung điện Versailles",
@@ -716,6 +744,20 @@ export const TRAVEL_EVENTS = [
   },
 
   // Công nghiệp (1789 - 1914)
+  {
+    id: "ev-long-bien",
+    eraId: "cong-nghiep",
+    title: "Cầu Long Biên",
+    location: "Hà Nội, Việt Nam",
+    date: "1902",
+    category: "Kỹ thuật",
+    lat: 21.043,
+    lon: 105.859,
+    destinationId: "vietnam-hanoi",
+    thumbColor: "#2e353d",
+    thumbCode: "VN",
+    summary: "Cây cầu thép lịch sử bắc qua sông Hồng mang dấu ấn kiến trúc công nghiệp đầu thế kỷ."
+  },
   {
     id: "ev-eiffel-expo",
     eraId: "cong-nghiep",
@@ -849,6 +891,20 @@ export const TRAVEL_EVENTS = [
 
   // Tương lai (Từ 2030+)
   {
+    id: "ev-can-gio-future",
+    eraId: "tuong-lai",
+    title: "Đô thị Biển Cần Giờ",
+    location: "TP. Hồ Chí Minh, Việt Nam",
+    date: "Dự kiến 2035",
+    category: "Tương lai",
+    lat: 10.411,
+    lon: 106.954,
+    destinationId: "vietnam-phuquoc",
+    thumbColor: "#143847",
+    thumbCode: "VN",
+    summary: "Đô thị sinh thái lấn biển thông minh cửa ngõ phía Nam kết nối hàng hải quốc tế."
+  },
+  {
     id: "ev-seoul-skyport",
     eraId: "tuong-lai",
     title: "Đô thị Bay thông minh Seoul",
@@ -904,4 +960,16 @@ export const FLIGHT_ARCS = [
   ["singapore", "australia-sydney"],
   ["japan-tokyo", "usa-newyork"]
 ];
+
+export function isVietnamEvent(ev) {
+  if (!ev) return false;
+  return (
+    ev.destinationId?.startsWith("vietnam-") ||
+    ev.location?.toLowerCase().includes("việt nam")
+  );
+}
+
+export function pickVietnamEvent(events = []) {
+  return events.find(isVietnamEvent) || null;
+}
 

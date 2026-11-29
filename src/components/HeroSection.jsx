@@ -16,6 +16,7 @@ export default function HeroSection({
   onToggleAutoRotate,
   onSelectHub,
   onSelectEvent,
+  onFocusEvent,
   onStepEvent,
   onCenterActiveEvent,
   onOpenItinerary,
@@ -28,7 +29,7 @@ export default function HeroSection({
   const stepEra = (step) => {
     const currentIdx = TIMELINE_ERAS.findIndex((era) => era.id === activeEraId);
     const safeIdx = currentIdx < 0 ? 0 : currentIdx;
-    const nextIdx = (safeIdx + step + TIMELINE_ERAS.length) % TIMELINE_ERAS.length;
+    const nextIdx = Math.min(TIMELINE_ERAS.length - 1, Math.max(0, safeIdx + step));
     if (nextIdx !== safeIdx) {
       onSelectEra(TIMELINE_ERAS[nextIdx].id);
       return true;
@@ -146,7 +147,7 @@ export default function HeroSection({
           itineraryCount={itineraryCount}
           autoRotate={autoRotate}
           onToggleAutoRotate={onToggleAutoRotate}
-          onSelectEvent={onSelectEvent}
+          onSelectEvent={onFocusEvent || onSelectEvent}
           onOpenItinerary={onOpenItinerary}
           onOpenAddEvent={onOpenAddEvent}
         />
